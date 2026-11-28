@@ -2,7 +2,16 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Minus, Plus, ShieldCheck, Star, Truck, X } from "lucide-react";
+import {
+  Check,
+  MapPin,
+  Minus,
+  Plus,
+  ShieldCheck,
+  Star,
+  Truck,
+  X,
+} from "lucide-react";
 import { Product, ProductVariant, formatINR } from "@/data/products";
 import { MagneticButton } from "./MotionPrimitives";
 
@@ -16,6 +25,18 @@ interface QuickViewModalProps {
   ) => void;
 }
 
+const METRO_PIN_PREFIXES = [
+  "110",
+  "400",
+  "560",
+  "600",
+  "700",
+  "500",
+  "411",
+  "201",
+  "122",
+];
+
 export function QuickViewModal({
   product,
   onClose,
@@ -27,11 +48,18 @@ export function QuickViewModal({
   const [quantity, setQuantity] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
 
+  const [pinInput, setPinInput] = useState("");
+  const [pinStatus, setPinStatus] = useState<{
+    type: "metro" | "standard" | "error";
+    message: string;
+  } | null>(null);
+
   useEffect(() => {
     if (product) {
       setSelectedVariant(product.variants[0]);
       setQuantity(1);
       setAddedFeedback(false);
+      setPinStatus(null);
     }
   }, [product]);
 
@@ -53,6 +81,33 @@ export function QuickViewModal({
     }, 550);
   };
 
+  const handleCheckPin = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = pinInput.trim();
+    if (!/^[1-8]\d{5}$/.test(cleaned)) {
+      setPinStatus({
+        type: "error",
+        message: "Please enter a valid 6-digit Indian PIN code (starts with 1–8).",
+      });
+      return;
+    }
+
+    const prefix = cleaned.slice(0, 3);
+    if (METRO_PIN_PREFIXES.includes(prefix)) {
+      setPinStatus({
+        type: "metro",
+        message:
+          "✓ Express Delivery in 2–3 business days • Free COD & UPI eligible",
+      });
+    } else {
+      setPinStatus({
+        type: "standard",
+        message:
+          "✓ Standard Pan-India Delivery in 4–6 business days • COD & UPI eligible",
+      });
+    }
+  };
+
   return (
     <AnimatePresence>
       {product && (
@@ -70,7 +125,7 @@ export function QuickViewModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ type: "spring", stiffness: 320, damping: 26 }}
-            className="relative z-10 grid w-full max-w-3xl grid-cols-1 overflow-hidden rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-[#fafafa] dark:bg-[#141414] shadow-2xl md:grid-cols-12"
+            className="relative z-10 grid w-full max-w-3xl max-h-[92vh] overflow-y-auto grid-cols-1 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-[#fafafa] dark:bg-[#141414] shadow-2xl md:grid-cols-12"
           >
             <button
               type="button"
@@ -207,6 +262,48 @@ export function QuickViewModal({
                     <>Add to Bag — {formatINR(product.price * quantity)}</>
                   )}
                 </MagneticButton>
+              </div>
+
+              {/* Pre-Cart 6-Digit Indian PIN Code Serviceability & ETA Checker */}
+              <div className="mt-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-[#0a0a0a] p-3">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+                  Check Delivery &amp; COD
+                </p>
+                <form onSubmit={handleCheckPin} className="flex gap-2">
+                  <div className="relative flex-1">
+                    <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={6}
+                      value={pinInput}
+                      onChange={(e) => {
+                        setPinInput(e.target.value.replace(/\D/g, ""));
+                        setPinStatus(null);
+                      }}
+                      placeholder="Enter 6-digit PIN (e.g. 560038)"
+                      className="w-full rounded-xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#141414] py-1.5 pl-8 pr-3 font-mono text-xs text-zinc-950 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="rounded-xl bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 px-3.5 py-1.5 text-xs font-semibold transition hover:opacity-90 cursor-pointer"
+                  >
+                    Check
+                  </button>
+                </form>
+
+                {pinStatus && (
+                  <p
+                    className={`mt-2 text-[11px] font-medium ${
+                      pinStatus.type === "error"
+                        ? "text-zinc-600 dark:text-zinc-400 font-mono"
+                        : "text-zinc-950 dark:text-zinc-100"
+                    }`}
+                  >
+                    {pinStatus.message}
+                  </p>
+                )}
               </div>
 
               <div className="mt-3 flex items-center justify-between text-[11px] text-zinc-500">

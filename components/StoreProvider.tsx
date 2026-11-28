@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Zap } from "lucide-react";
 import { Product, ProductVariant } from "@/data/products";
@@ -10,8 +10,11 @@ import { Navbar } from "./Navbar";
 import { QuickViewModal } from "./QuickViewModal";
 import { CartDrawer, CartItem } from "./CartDrawer";
 import { SocialProofToast } from "./SocialProofToast";
+import { MobileCartBar } from "./MobileCartBar";
 
 export type ThemeMode = "dark" | "light";
+
+const CART_STORAGE_KEY = "kinetix-cart";
 
 interface StoreContextValue {
   theme: ThemeMode;
@@ -48,6 +51,8 @@ export function useStore() {
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>("dark");
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const hasHydratedCart = useRef(false);
+
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(
     null
@@ -58,7 +63,30 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const isDark = document.documentElement.classList.contains("dark");
     setTheme(isDark ? "dark" : "light");
+
+    try {
+      const saved = localStorage.getItem(CART_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          setCartItems(parsed);
+        }
+      }
+    } catch {
+      // ignore malformed storage
+    } finally {
+      hasHydratedCart.current = true;
+    }
   }, []);
+
+  useEffect(() => {
+    if (!hasHydratedCart.current) return;
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [cartItems]);
 
   const toggleTheme = () => {
     setTheme((prev) => {
@@ -79,6 +107,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const totalCartCount = cartItems.reduce(
     (sum, item) => sum + item.quantity,
+    0
+  );
+
+  const subtotal = cartItems.reduce(
+    (sum, item) => sum + item.product.price * item.quantity,
     0
   );
 
@@ -178,14 +211,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
           <div className="flex-1">{children}</div>
 
-          <footer className="border-t border-zinc-200 dark:border-zinc-800 bg-[#fafafa] dark:bg-[#0a0a0a] transition-colors">
-            <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 py-8 text-xs text-zinc-500">
+          <footer className="border-t border-zinc-200 dark:border-zinc-800 bg-[#fafafa] dark:bg-[#0a0a0a] transition-colors pb-20 md:pb-0">
+            <div className="mx-auto flex max-w-7xl flex-col md:flex-row items-center justify-between gap-4 px-4 sm:px-6 py-8 text-xs text-zinc-500">
               <div className="flex items-center gap-2 text-zinc-950 dark:text-zinc-200">
                 <Zap className="h-4 w-4" />
                 <span className="font-semibold tracking-tight">KINETIX</span>
                 <span className="font-mono text-zinc-500">// INDIA</span>
               </div>
-              <div className="flex items-center gap-5 text-zinc-600 dark:text-zinc-400">
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-zinc-600 dark:text-zinc-400">
                 <Link
                   href="/"
                   className="hover:text-zinc-950 dark:hover:text-white transition-colors"
@@ -209,6 +242,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
                   className="hover:text-zinc-950 dark:hover:text-white transition-colors"
                 >
                   Company
+                </Link>
+                <Link
+                  href="/track-order"
+                  className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+                >
+                  Track Order
+                </Link>
+                <Link
+                  href="/policies"
+                  className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+                >
+                  Policies
                 </Link>
               </div>
               <p>
@@ -238,6 +283,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           onUpdateQty={updateQty}
           onRemoveItem={removeItem}
           onClearCart={clearCart}
+        />
+
+        <MobileCartBar
+          totalCount={totalCartCount}
+          subtotal={subtotal}
+          isCartOpen={isCartOpen}
+          onOpenCart={() => setIsCartOpen(true)}
         />
 
         <SocialProofToast />

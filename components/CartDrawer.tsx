@@ -116,6 +116,11 @@ export function CartDrawer({
     }
     setCheckoutError("");
     const generatedId = `#IN-${Math.floor(10000 + Math.random() * 89999)}`;
+    try {
+      localStorage.setItem("kinetix-last-order", generatedId);
+    } catch {
+      // ignore storage errors
+    }
     setConfirmedOrder({
       id: generatedId,
       city: cleanCity,
