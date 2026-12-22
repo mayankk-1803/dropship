@@ -152,13 +152,13 @@ export function CartDrawer({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 32 }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-zinc-200 dark:border-zinc-800 bg-[#fafafa] dark:bg-[#0a0a0a] shadow-2xl"
+            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-line bg-surface shadow-2xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 px-6 py-5">
+            <div className="flex items-center justify-between border-b border-line px-6 py-5">
               <div className="flex items-center gap-2.5">
-                <ShoppingBag className="h-5 w-5 text-zinc-950 dark:text-white" />
-                <h2 className="text-lg font-bold tracking-tight text-zinc-950 dark:text-white">
+                <ShoppingBag className="h-5 w-5 text-foreground" />
+                <h2 className="text-lg font-bold tracking-tight text-foreground">
                   Your Drop Bag
                 </h2>
               </div>
@@ -166,7 +166,7 @@ export function CartDrawer({
                 type="button"
                 onClick={handleClose}
                 aria-label="Close bag"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-300 dark:border-zinc-800 bg-zinc-100 dark:bg-[#141414] text-zinc-600 dark:text-zinc-400 transition hover:bg-zinc-200 dark:hover:bg-zinc-800 hover:text-zinc-950 dark:hover:text-white cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-surface-muted text-muted transition hover:bg-surface-muted hover:text-accent cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -190,7 +190,7 @@ export function CartDrawer({
                     initial={{ scale: 0, rotate: -30 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ type: "spring", stiffness: 340, damping: 18 }}
-                    className="flex h-20 w-20 items-center justify-center rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 shadow-lg"
+                    className="flex h-20 w-20 items-center justify-center rounded-full bg-accent text-white shadow-lg"
                   >
                     <CheckCircle2 className="h-10 w-10" />
                   </motion.div>
@@ -201,23 +201,23 @@ export function CartDrawer({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.15 }}
                 >
-                  <p className="mt-6 font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                  <p className="mt-6 font-mono text-xs uppercase tracking-widest text-muted">
                     PAN-INDIA DISPATCH QUEUED
                   </p>
-                  <h3 className="mt-2 text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                  <h3 className="mt-2 text-2xl font-bold tracking-tight text-foreground">
                     Order Confirmed!
                   </h3>
-                  <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  <p className="mt-2 text-sm text-muted leading-relaxed">
                     Order{" "}
-                    <span className="font-mono font-semibold text-zinc-950 dark:text-white">
+                    <span className="font-mono font-semibold text-foreground">
                       {confirmedOrder.id}
                     </span>{" "}
                     via{" "}
-                    <span className="text-zinc-800 dark:text-zinc-200">
+                    <span className="text-foreground">
                       {confirmedOrder.payment}
                     </span>{" "}
                     will reach{" "}
-                    <span className="text-zinc-800 dark:text-zinc-200">
+                    <span className="text-foreground">
                       {confirmedOrder.city} ({confirmedOrder.pinCode})
                     </span>{" "}
                     in 2–5 business days.
@@ -235,10 +235,10 @@ export function CartDrawer({
             ) : (
               <>
                 {/* Free Shipping Progress Bar */}
-                <div className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-[#141414]/60 px-6 py-4">
+                <div className="border-b border-line bg-surface-muted px-6 py-4">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="flex items-center gap-1.5 font-medium text-zinc-800 dark:text-zinc-200">
-                      <Truck className="h-4 w-4 text-zinc-950 dark:text-white" />
+                    <span className="flex items-center gap-1.5 font-medium text-foreground">
+                      <Truck className="h-4 w-4 text-foreground" />
                       {freeShippingUnlocked ? (
                         <span className="font-semibold">
                           Unlocked! Free Pan-India Express Shipping
@@ -253,19 +253,15 @@ export function CartDrawer({
                         </span>
                       )}
                     </span>
-                    <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 tabular-nums">
+                    <span className="font-mono text-[11px] text-muted tabular-nums">
                       {Math.round(shippingProgress)}%
                     </span>
                   </div>
-                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-muted">
                     <motion.div
                       animate={{ width: `${shippingProgress}%` }}
                       transition={{ type: "spring", stiffness: 160, damping: 24 }}
-                      className={`h-full rounded-full ${
-                        freeShippingUnlocked
-                          ? "bg-zinc-950 dark:bg-white"
-                          : "bg-zinc-500 dark:bg-zinc-400"
-                      }`}
+                      className="h-full rounded-full bg-accent"
                     />
                   </div>
                 </div>
@@ -274,13 +270,13 @@ export function CartDrawer({
                 <div className="flex-1 overflow-y-auto px-6 py-4 space-y-3">
                   {items.length === 0 ? (
                     <div className="flex h-full flex-col items-center justify-center text-center py-12">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-[#141414] text-zinc-400 dark:text-zinc-500">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-line bg-surface-muted text-muted">
                         <ShoppingBag className="h-7 w-7" />
                       </div>
-                      <p className="mt-4 text-base font-semibold text-zinc-950 dark:text-white">
+                      <p className="mt-4 text-base font-semibold text-foreground">
                         Your bag is empty
                       </p>
-                      <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400 max-w-[240px]">
+                      <p className="mt-1 text-xs text-muted max-w-[240px]">
                         Add desk tech, ambient lighting, or everyday carry from
                         Drop 04. Free shipping over ₹1,999.
                       </p>
@@ -304,15 +300,15 @@ export function CartDrawer({
                           <img
                             src={item.product.image}
                             alt={item.product.name}
-                            className="h-20 w-20 shrink-0 rounded-xl object-cover bg-zinc-200 dark:bg-zinc-900"
+                            className="h-20 w-20 shrink-0 rounded-xl object-cover bg-surface-muted"
                           />
                           <div className="flex flex-1 flex-col justify-between">
                             <div className="flex items-start justify-between gap-2">
                               <div>
-                                <h4 className="text-sm font-semibold text-zinc-950 dark:text-white leading-snug">
+                                <h4 className="text-sm font-semibold text-foreground leading-snug">
                                   {item.product.name}
                                 </h4>
-                                <p className="mt-0.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                                <p className="mt-0.5 font-mono text-[11px] text-muted">
                                   {item.variantName}
                                 </p>
                               </div>
@@ -320,36 +316,36 @@ export function CartDrawer({
                                 type="button"
                                 onClick={() => onRemoveItem(item.key)}
                                 aria-label="Remove item"
-                                className="text-zinc-400 hover:text-zinc-950 dark:text-zinc-500 dark:hover:text-white transition cursor-pointer"
+                                className="text-muted hover:text-accent transition cursor-pointer"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
                             </div>
 
                             <div className="mt-2 flex items-center justify-between">
-                              <div className="flex items-center rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#0a0a0a] p-0.5">
+                              <div className="flex items-center rounded-full border border-line bg-surface p-0.5">
                                 <button
                                   type="button"
                                   onClick={() => onUpdateQty(item.key, -1)}
-                                  className="flex h-6 w-6 items-center justify-center rounded-full text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                                  className="flex h-6 w-6 items-center justify-center rounded-full text-muted hover:bg-surface-muted cursor-pointer"
                                   aria-label="Decrease quantity"
                                 >
                                   <Minus className="h-3 w-3" />
                                 </button>
-                                <span className="w-6 text-center font-mono text-xs font-semibold text-zinc-950 dark:text-white tabular-nums">
+                                <span className="w-6 text-center font-mono text-xs font-semibold text-foreground tabular-nums">
                                   {item.quantity}
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => onUpdateQty(item.key, 1)}
-                                  className="flex h-6 w-6 items-center justify-center rounded-full text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                                  className="flex h-6 w-6 items-center justify-center rounded-full text-muted hover:bg-surface-muted cursor-pointer"
                                   aria-label="Increase quantity"
                                 >
                                   <Plus className="h-3 w-3" />
                                 </button>
                               </div>
 
-                              <span className="font-mono text-sm font-bold text-zinc-950 dark:text-white tabular-nums">
+                              <span className="font-mono text-sm font-bold text-foreground tabular-nums">
                                 {formatINR(item.product.price * item.quantity)}
                               </span>
                             </div>
@@ -362,16 +358,16 @@ export function CartDrawer({
 
                 {/* Footer: Indian Delivery Details + Promo + Totals + Checkout */}
                 {items.length > 0 && (
-                  <div className="border-t border-zinc-200 dark:border-zinc-800 bg-[#fafafa] dark:bg-[#0a0a0a] px-6 py-4 space-y-3.5">
+                  <div className="border-t border-line bg-background px-6 py-4 space-y-3.5">
                     <div className="grid grid-cols-2 gap-2">
                       <div className="relative">
-                        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
+                        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted" />
                         <input
                           type="text"
                           value={city}
                           onChange={(e) => setCity(e.target.value)}
                           placeholder="City (e.g. Bengaluru)"
-                          className="w-full rounded-xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#141414] py-2 pl-8 pr-3 text-xs text-zinc-950 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none"
+                          className="w-full rounded-xl border border-line bg-surface py-2 pl-8 pr-3 text-xs text-foreground placeholder:text-muted focus:border-accent focus:outline-none"
                         />
                       </div>
                       <input
@@ -384,11 +380,11 @@ export function CartDrawer({
                           setCheckoutError("");
                         }}
                         placeholder="PIN Code (560038)"
-                        className="w-full rounded-xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#141414] py-2 px-3 font-mono text-xs text-zinc-950 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none"
+                        className="w-full rounded-xl border border-line bg-surface py-2 px-3 font-mono text-xs text-foreground placeholder:text-muted focus:border-accent focus:outline-none"
                       />
                     </div>
 
-                    <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-[#141414] p-1">
+                    <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-line bg-surface-muted p-1">
                       {(["UPI", "Card", "COD"] as PaymentMethod[]).map(
                         (method) => (
                           <button
@@ -397,8 +393,8 @@ export function CartDrawer({
                             onClick={() => setPaymentMethod(method)}
                             className={`rounded-lg py-1.5 font-mono text-[11px] font-semibold transition cursor-pointer ${
                               paymentMethod === method
-                                ? "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950"
-                                : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white"
+                                ? "bg-accent text-white"
+                                : "text-muted hover:text-accent"
                             }`}
                           >
                             {method}
@@ -408,14 +404,14 @@ export function CartDrawer({
                     </div>
 
                     {checkoutError && (
-                      <p className="text-xs text-zinc-700 dark:text-zinc-300 font-mono">
+                      <p className="text-xs text-muted font-mono">
                         {checkoutError}
                       </p>
                     )}
 
                     <form onSubmit={handleApplyPromo} className="flex gap-2">
                       <div className="relative flex-1">
-                        <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
+                        <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted" />
                         <input
                           type="text"
                           value={promoInput}
@@ -424,19 +420,19 @@ export function CartDrawer({
                             setPromoError(false);
                           }}
                           placeholder={`Promo code (${PROMO_CODE})`}
-                          className="w-full rounded-xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#141414] py-2 pl-8 pr-3 font-mono text-xs text-zinc-950 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none uppercase"
+                          className="w-full rounded-xl border border-line bg-surface py-2 pl-8 pr-3 font-mono text-xs text-foreground placeholder:text-muted focus:border-accent focus:outline-none uppercase"
                         />
                       </div>
                       <button
                         type="submit"
-                        className="rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 px-4 py-2 text-xs font-semibold text-zinc-950 dark:text-white transition hover:bg-zinc-200 dark:hover:bg-zinc-800 cursor-pointer"
+                        className="rounded-xl border border-line bg-surface-muted px-4 py-2 text-xs font-semibold text-foreground transition hover:bg-surface-muted cursor-pointer"
                       >
                         Apply
                       </button>
                     </form>
 
                     {promoApplied && (
-                      <div className="flex items-center gap-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-[#141414] px-3 py-1.5 text-xs text-zinc-900 dark:text-zinc-200">
+                      <div className="flex items-center gap-1.5 rounded-lg border border-line bg-surface-muted px-3 py-1.5 text-xs text-foreground">
                         <Check className="h-3.5 w-3.5" />
                         <span>
                           <strong>{PROMO_CODE}</strong> applied — 20% off active
@@ -444,9 +440,9 @@ export function CartDrawer({
                       </div>
                     )}
                     {promoError && (
-                      <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                      <p className="text-xs text-muted">
                         Invalid code. Try{" "}
-                        <span className="font-mono text-zinc-950 dark:text-white">
+                        <span className="font-mono text-foreground">
                           {PROMO_CODE}
                         </span>
                         .
@@ -454,29 +450,29 @@ export function CartDrawer({
                     )}
 
                     <div className="space-y-1.5 text-sm pt-1">
-                      <div className="flex justify-between text-zinc-500 dark:text-zinc-400">
+                      <div className="flex justify-between text-muted">
                         <span>Subtotal</span>
                         <AnimatedNumber
                           value={subtotal}
                           prefix="₹"
-                          className="text-zinc-900 dark:text-zinc-200"
+                          className="text-foreground"
                         />
                       </div>
                       {promoApplied && (
-                        <div className="flex justify-between text-zinc-900 dark:text-zinc-200">
+                        <div className="flex justify-between text-foreground">
                           <span>Promo ({PROMO_CODE})</span>
                           <AnimatedNumber value={discount} prefix="-₹" />
                         </div>
                       )}
-                      <div className="flex justify-between text-zinc-500 dark:text-zinc-400">
+                      <div className="flex justify-between text-muted">
                         <span>Pan-India Express</span>
-                        <span className="font-mono text-xs text-zinc-900 dark:text-zinc-200">
+                        <span className="font-mono text-xs text-foreground">
                           {freeShippingUnlocked
                             ? "FREE"
                             : formatINR(STANDARD_SHIPPING_FEE)}
                         </span>
                       </div>
-                      <div className="flex justify-between border-t border-zinc-200 dark:border-zinc-800 pt-2.5 text-base font-bold text-zinc-950 dark:text-white">
+                      <div className="flex justify-between border-t border-line pt-2.5 text-base font-bold text-foreground">
                         <span>Total (Incl. GST)</span>
                         <AnimatedNumber
                           value={

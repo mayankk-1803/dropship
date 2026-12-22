@@ -43,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-[#fafafa] dark:bg-[#0a0a0a] text-zinc-950 dark:text-zinc-100 selection:bg-zinc-950 selection:text-white dark:selection:bg-white dark:selection:text-zinc-950 overflow-x-hidden">
+      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-accent selection:text-white overflow-x-hidden">
         <StoreProvider>{children}</StoreProvider>
       </body>
     </html>

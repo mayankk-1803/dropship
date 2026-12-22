@@ -25,7 +25,7 @@ export function ScrollProgressHairline() {
     <div className="fixed top-0 left-0 right-0 z-[100] h-[2px] bg-transparent pointer-events-none">
       <motion.div
         style={{ scaleX }}
-        className="h-full origin-left bg-gradient-to-r from-zinc-400 via-zinc-950 to-zinc-700 dark:from-zinc-500 dark:via-zinc-100 dark:to-white"
+        className="h-full origin-left bg-accent"
       />
     </div>
   );
@@ -148,15 +148,15 @@ export function MagneticButton({
   };
 
   const baseStyles =
-    "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
+    "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
 
   const variantStyles = {
     primary:
-      "bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-200 dark:text-black font-semibold shadow-sm",
+      "bg-accent hover:bg-accent-hover text-white font-semibold shadow-sm",
     secondary:
-      "bg-zinc-100 hover:bg-zinc-200 text-zinc-950 border border-zinc-300 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:text-zinc-100 dark:border-zinc-800",
+      "bg-surface hover:bg-surface-muted text-foreground border border-line",
     ghost:
-      "bg-transparent hover:bg-zinc-200/70 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white",
+      "bg-transparent hover:bg-surface-muted text-muted hover:text-accent",
   }[variant];
 
   return (

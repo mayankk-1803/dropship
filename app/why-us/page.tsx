@@ -83,15 +83,15 @@ export default function WhyUsPage() {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="border-b border-zinc-200 dark:border-zinc-800 pb-10"
+        className="border-b border-line pb-10"
       >
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
           // KINETIX INDIA STANDARDS
         </p>
-        <h1 className="mt-3 text-4xl sm:text-6xl font-bold tracking-tighter text-zinc-950 dark:text-white uppercase">
+        <h1 className="mt-3 text-4xl sm:text-6xl font-bold tracking-tighter text-foreground uppercase">
           Why Us.
         </h1>
-        <p className="mt-4 max-w-2xl text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        <p className="mt-4 max-w-2xl text-sm sm:text-base text-muted leading-relaxed">
           Built to solve the biggest frustration in Indian desk &amp; lifestyle
           hardware: slow international shipping, zero quality checks, and
           impossible returns.
@@ -110,31 +110,31 @@ export default function WhyUsPage() {
               transition={{ duration: 0.45, delay: idx * 0.08 }}
               className="glass-card grid grid-cols-1 gap-6 rounded-3xl p-6 sm:p-8 lg:grid-cols-12"
             >
-              <div className="lg:col-span-4 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-zinc-200 dark:border-zinc-800 pb-5 lg:pb-0 lg:pr-6">
+              <div className="lg:col-span-4 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-line pb-5 lg:pb-0 lg:pr-6">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-3xl font-bold text-zinc-400 dark:text-zinc-500">
+                  <span className="font-mono text-3xl font-bold text-muted">
                     {item.num}
                   </span>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#0a0a0a] text-zinc-950 dark:text-white">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-foreground">
                     <Icon className="h-4 w-4" />
                   </div>
                 </div>
-                <h2 className="mt-6 text-xl font-bold tracking-tight text-zinc-950 dark:text-white uppercase">
+                <h2 className="mt-6 text-xl font-bold tracking-tight text-foreground uppercase">
                   {item.title}
                 </h2>
               </div>
 
               <div className="lg:col-span-8 flex flex-col justify-between">
-                <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                <p className="text-sm sm:text-base text-muted leading-relaxed">
                   {item.summary}
                 </p>
-                <ul className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3 border-t border-zinc-200 dark:border-zinc-800 pt-5">
+                <ul className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3 border-t border-line pt-5">
                   {item.points.map((pt) => (
                     <li
                       key={pt}
-                      className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed"
+                      className="flex items-start gap-2 text-xs text-muted leading-relaxed"
                     >
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-950 dark:text-white" />
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-foreground" />
                       <span>{pt}</span>
                     </li>
                   ))}
@@ -147,10 +147,10 @@ export default function WhyUsPage() {
 
       <section className="mt-16">
         <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white uppercase">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground uppercase">
             Verified Indian Buyers
           </h2>
-          <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+          <span className="font-mono text-xs text-muted">
             4.9 / 5.0 AVG RATING
           </span>
         </div>
@@ -162,20 +162,20 @@ export default function WhyUsPage() {
               className="glass-card rounded-2xl p-6 flex flex-col justify-between"
             >
               <div>
-                <div className="flex gap-0.5 text-zinc-950 dark:text-white">
+                <div className="flex gap-0.5 text-foreground">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star key={i} className="h-3.5 w-3.5 fill-current" />
                   ))}
                 </div>
-                <p className="mt-3 text-sm text-zinc-800 dark:text-zinc-200 leading-relaxed">
+                <p className="mt-3 text-sm text-foreground leading-relaxed">
                   &ldquo;{rev.quote}&rdquo;
                 </p>
               </div>
-              <div className="mt-5 border-t border-zinc-200 dark:border-zinc-800 pt-3">
-                <p className="text-xs font-semibold text-zinc-950 dark:text-white">
+              <div className="mt-5 border-t border-line pt-3">
+                <p className="text-xs font-semibold text-foreground">
                   {rev.name}
                 </p>
-                <p className="font-mono text-[11px] text-zinc-500 mt-0.5">
+                <p className="font-mono text-[11px] text-muted mt-0.5">
                   {rev.city} • {rev.product}
                 </p>
               </div>

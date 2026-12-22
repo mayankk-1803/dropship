@@ -1,251 +1,120 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Check,
-  Flame,
-  ShieldCheck,
-  Sparkles,
-  Star,
-  Truck,
-} from "lucide-react";
-import { Product, formatINR } from "@/data/products";
-import { MagneticButton, TiltCard } from "./MotionPrimitives";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Star } from "lucide-react";
+import { PRODUCTS, Product, formatINR } from "@/data/products";
 
-interface HeroProps {
-  heroProduct: Product;
-  onQuickAdd: (product: Product) => void;
-  onQuickView: (product: Product) => void;
-  justAddedId: string | null;
-}
+const showcase = [
+  { product: PRODUCTS[0], label: "Aether Desk Lamp", rotation: -6 },
+  { product: PRODUCTS[1], label: "Kinetix 75% Keyboard", rotation: 0 },
+  { product: PRODUCTS[4], label: "Monolith Qi2 Dock", rotation: 6 },
+];
 
-export function Hero({
-  heroProduct,
-  onQuickAdd,
-  onQuickView,
-  justAddedId,
-}: HeroProps) {
-  const isAdded = justAddedId === heroProduct.id;
-  const discountPct = Math.round(
-    ((heroProduct.originalPrice - heroProduct.price) /
-      heroProduct.originalPrice) *
-      100
-  );
+export function Hero({ onQuickView }: { onQuickView: (product: Product) => void }) {
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section className="relative mx-auto max-w-7xl px-4 sm:px-6 pt-10 pb-16 sm:pt-16 sm:pb-24">
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-        {/* Left Column: Staggered Kinetic Typography */}
+    <section className="hero-stage relative isolate overflow-hidden px-4 pt-12 text-white sm:px-8 sm:pt-20">
+      <div className="relative z-10 mx-auto max-w-5xl text-center">
         <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: {},
-            visible: {
-              transition: { staggerChildren: 0.09 },
-            },
-          }}
-          className="lg:col-span-7 flex flex-col items-start"
+          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55 }}
+          className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 p-1 pr-3 text-xs font-medium text-[#A8B3CF] sm:text-sm"
         >
-          {/* Editorial Social Proof Pill */}
-          <motion.div
-            variants={{
-              hidden: { opacity: 0, y: 16 },
-              visible: { opacity: 1, y: 0 },
-            }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-[#141414] px-3.5 py-1.5 text-xs font-medium text-zinc-800 dark:text-zinc-200"
-          >
-            <Flame className="h-3.5 w-3.5 text-zinc-950 dark:text-white" />
-            <span>4,200+ shipped across India this week</span>
-            <span className="h-1 w-1 rounded-full bg-zinc-400 dark:bg-zinc-600" />
-            <span className="font-mono text-zinc-500 dark:text-zinc-400">
-              DROP 04
-            </span>
-          </motion.div>
-
-          {/* Headline */}
-          <motion.h1
-            variants={{
-              hidden: { opacity: 0, y: 22 },
-              visible: { opacity: 1, y: 0 },
-            }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-tighter leading-[1.02] text-zinc-950 dark:text-white"
-          >
-            Elevate Your{" "}
-            <span className="bg-gradient-to-r from-zinc-950 via-zinc-600 to-zinc-400 dark:from-white dark:via-zinc-300 dark:to-zinc-500 bg-clip-text text-transparent animate-text-shimmer">
-              Monochrome Setup
-            </span>
-            .
-          </motion.h1>
-
-          {/* Subheadline */}
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 18 },
-              visible: { opacity: 1, y: 0 },
-            }}
-            transition={{ duration: 0.55, ease: "easeOut" }}
-            className="mt-5 max-w-xl text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed"
-          >
-            Curated architectural desk tech, glare-free ambient lighting, and
-            aerospace-grade everyday carry. Dispatched in 48 hours from Indian
-            hubs with UPI, Card &amp; COD.
-          </motion.p>
-
-          {/* Dual Magnetic CTAs */}
-          <motion.div
-            variants={{
-              hidden: { opacity: 0, y: 18 },
-              visible: { opacity: 1, y: 0 },
-            }}
-            transition={{ duration: 0.55, ease: "easeOut" }}
-            className="mt-8 flex flex-wrap items-center gap-4"
-          >
-            <a href="#drops">
-              <MagneticButton
-                variant="primary"
-                className="px-7 py-3.5 text-sm sm:text-base"
-              >
-                Shop The Drop
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </MagneticButton>
-            </a>
-
-            <MagneticButton
-              variant="secondary"
-              onClick={() => onQuickView(heroProduct)}
-              className="px-6 py-3.5 text-sm sm:text-base"
-            >
-              <Sparkles className="h-4 w-4" />
-              Inspect Flagship
-            </MagneticButton>
-          </motion.div>
-
-          {/* Live Trust Metrics */}
-          <motion.div
-            variants={{
-              hidden: { opacity: 0, y: 14 },
-              visible: { opacity: 1, y: 0 },
-            }}
-            transition={{ duration: 0.55, ease: "easeOut" }}
-            className="mt-10 grid grid-cols-3 gap-4 sm:gap-8 border-t border-zinc-200 dark:border-zinc-800 pt-6 w-full max-w-lg"
-          >
-            <div>
-              <div className="flex items-center gap-1 text-lg sm:text-xl font-bold text-zinc-950 dark:text-white tabular-nums">
-                4.9
-                <Star className="h-4 w-4 fill-current" />
-              </div>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                15,000+ Reviews
-              </p>
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5 text-lg sm:text-xl font-bold text-zinc-950 dark:text-white tabular-nums">
-                <Truck className="h-4 w-4" />
-                2–5d
-              </div>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                Pan-India Express
-              </p>
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5 text-lg sm:text-xl font-bold text-zinc-950 dark:text-white tabular-nums">
-                <ShieldCheck className="h-4 w-4" />
-                7-Day
-              </div>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                Easy Replacement
-              </p>
-            </div>
-          </motion.div>
+          <span className="rounded-full bg-[#FF1F8E] px-2.5 py-1 text-[10px] font-bold tracking-wide text-white">NEW</span>
+          Use DROP20 for 20% off
         </motion.div>
 
-        {/* Right Column: Interactive 3D Floating Hero Showcase */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 24 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-5 relative"
+        <motion.h1
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.08 }}
+          className="mx-auto mt-6 max-w-4xl text-[clamp(2.65rem,6.6vw,5.75rem)] font-bold leading-[0.99] tracking-[-0.065em]"
         >
-          <TiltCard
-            tiltIntensity={8}
-            glareColor="rgba(161, 161, 170, 0.14)"
-            className="rounded-3xl"
-          >
-            <div className="glass-card relative overflow-hidden rounded-3xl p-4 sm:p-5 shadow-xl dark:shadow-[0_24px_80px_rgba(0,0,0,0.8)]">
-              {/* Top Badges */}
-              <div className="absolute top-7 left-7 z-30 flex items-center gap-2">
-                <span className="rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-                  Flagship
-                </span>
-                <span className="rounded-full border border-zinc-300 dark:border-zinc-700 bg-white/90 dark:bg-[#0a0a0a]/90 px-2.5 py-1 font-mono text-[11px] font-semibold text-zinc-900 dark:text-zinc-200 tabular-nums">
-                  -{discountPct}%
-                </span>
-              </div>
+          Precision crafted for the{" "}
+          <em className="font-serif font-normal tracking-[-0.055em] text-[#FF1F8E]">modern</em>{" "}
+          desk.
+        </motion.h1>
 
-              {/* Live Viewing Pulse Badge */}
-              <div className="absolute top-7 right-7 z-30 flex items-center gap-1.5 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white/90 dark:bg-[#0a0a0a]/85 px-3 py-1 text-[11px] font-medium text-zinc-900 dark:text-zinc-200">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-zinc-950 dark:bg-white opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-zinc-950 dark:bg-white" />
-                </span>
-                <span className="tabular-nums">24 viewing now</span>
-              </div>
+        <motion.p
+          initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.17 }}
+          className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#A8B3CF] sm:text-lg"
+        >
+          Thoughtfully curated desk tech, ambient lighting and everyday essentials,
+          engineered to elevate your workspace.
+        </motion.p>
 
-              {/* Product Image */}
-              <div
-                onClick={() => onQuickView(heroProduct)}
-                className="relative aspect-[4/4.2] w-full overflow-hidden rounded-2xl bg-zinc-200 dark:bg-zinc-900 cursor-pointer group"
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.25 }}
+          className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-4"
+        >
+          <a href="#drops" className="inline-flex items-center gap-2.5 rounded-full bg-[#FF1F8E] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_#FF1F8E35] transition hover:bg-[#E60073] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            Explore Collection <ArrowRight className="h-4 w-4" />
+          </a>
+          <div className="flex flex-col items-center gap-1 sm:items-start">
+            <div className="flex gap-0.5 text-[#FF1F8E]" aria-label="5 stars">
+              {Array.from({ length: 5 }, (_, index) => (
+                <Star key={index} className="h-4 w-4 fill-current" />
+              ))}
+            </div>
+            <span className="text-xs font-medium text-[#A8B3CF]">4.9 from 2,400+ reviews</span>
+          </div>
+        </motion.div>
+      </div>
+
+      <div className="hero-collage relative mx-auto mt-12 flex max-w-[880px] items-end justify-center sm:mt-16">
+        {showcase.map(({ product, label, rotation }, index) => {
+          const focal = index === 1;
+          const discount = Math.round((1 - product.price / product.originalPrice) * 100);
+
+          return (
+            <motion.div
+              key={product.id}
+              initial={reduceMotion ? false : { opacity: 0, y: 45, rotate: 0 }}
+              animate={{ opacity: 1, y: 0, rotate: rotation }}
+              whileHover={reduceMotion ? undefined : { y: -12, rotate: 0, zIndex: 4 }}
+              transition={{ type: "spring", stiffness: 240, damping: 25, delay: 0.1 + index * 0.08 }}
+              className={`hero-product relative shrink-0 origin-bottom ${focal ? "hero-product-main z-20" : "hero-product-side z-10"}`}
+            >
+              <button
+                type="button"
+                onClick={() => onQuickView(product)}
+                aria-label={`Quick view ${product.name}`}
+                className="group relative block w-full cursor-pointer overflow-hidden rounded-xl border border-[#344261] bg-[#101935] p-1.5 text-left shadow-[0_18px_50px_#0005] transition-colors hover:border-[#FF1F8E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF1F8E] sm:rounded-[22px] sm:p-2.5"
               >
-                <img
-                  src={heroProduct.image}
-                  alt={heroProduct.name}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 dark:from-[#0a0a0a] via-transparent to-transparent opacity-60 dark:opacity-75" />
-              </div>
-
-              {/* Bottom Info & Instant Quick Add */}
-              <div className="mt-4 flex items-end justify-between gap-4 px-1">
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                    {heroProduct.category}
-                  </p>
-                  <h2 className="mt-0.5 text-lg sm:text-xl font-semibold tracking-tight text-zinc-950 dark:text-white">
-                    {heroProduct.name}
-                  </h2>
-                  <div className="mt-1.5 flex items-baseline gap-2.5">
-                    <span className="text-2xl font-bold text-zinc-950 dark:text-white tabular-nums">
-                      {formatINR(heroProduct.price)}
-                    </span>
-                    <span className="text-sm text-zinc-400 dark:text-zinc-500 line-through tabular-nums">
-                      {formatINR(heroProduct.originalPrice)}
+                <div className={`relative overflow-hidden rounded-lg bg-[#1F2B4D] sm:rounded-2xl ${focal ? "aspect-[1.28]" : "aspect-square"}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={product.image} alt={product.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  {focal && (
+                    <span className="absolute left-2 top-2 rounded-full bg-[#FF1F8E] px-2 py-1 text-[9px] font-bold text-white sm:left-3 sm:top-3 sm:px-3 sm:text-xs">-{discount}% OFF</span>
+                  )}
+                </div>
+                <div className="flex items-center justify-between gap-1 px-1 py-2 sm:px-2 sm:py-3">
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-semibold leading-tight sm:text-sm md:text-base">{label}</span>
+                    <span className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[10px] font-semibold sm:text-sm">
+                      {formatINR(product.price)}
+                      {focal && <span className="text-[9px] font-normal text-[#A8B3CF] line-through sm:text-xs">{formatINR(product.originalPrice)}</span>}
                     </span>
                   </div>
+                  <ArrowUpRight className="hidden h-5 w-5 shrink-0 text-[#FF1F8E] sm:block" />
                 </div>
-
-                <MagneticButton
-                  variant="primary"
-                  onClick={() => onQuickAdd(heroProduct)}
-                  className="px-5 py-2.5 text-xs sm:text-sm shrink-0"
-                >
-                  {isAdded ? (
-                    <>
-                      <Check className="h-4 w-4" />
-                      Added
-                    </>
-                  ) : (
-                    "Quick Add"
-                  )}
-                </MagneticButton>
-              </div>
-            </div>
-          </TiltCard>
-        </motion.div>
+              </button>
+              {index === 0 && (
+                <div className="pointer-events-none absolute -left-2 top-[22%] z-30 flex rotate-6 items-center gap-1 rounded-full border border-[#FF1F8E]/70 bg-[#101935] px-2 py-1.5 text-[8px] font-semibold text-white shadow-lg sm:-left-5 sm:gap-2 sm:px-3 sm:py-2 sm:text-xs">
+                  <CheckCircle2 className="h-3 w-3 shrink-0 text-[#FF1F8E] sm:h-4 sm:w-4" />
+                  Just purchased
+                </div>
+              )}
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );

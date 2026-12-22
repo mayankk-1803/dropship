@@ -57,15 +57,15 @@ export default function PoliciesPage() {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="border-b border-zinc-200 dark:border-zinc-800 pb-10"
+        className="border-b border-line pb-10"
       >
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
           // TRANSPARENT INDIA D2C TERMS
         </p>
-        <h1 className="mt-3 text-4xl sm:text-6xl font-bold tracking-tighter text-zinc-950 dark:text-white uppercase">
+        <h1 className="mt-3 text-4xl sm:text-6xl font-bold tracking-tighter text-foreground uppercase">
           Shipping, Returns &amp; Policies.
         </h1>
-        <p className="mt-4 max-w-2xl text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        <p className="mt-4 max-w-2xl text-sm sm:text-base text-muted leading-relaxed">
           Clear, jargon-free policies governing Pan-India express shipping,
           7-day doorstep replacements, GST invoicing, and buyer privacy.
         </p>
@@ -83,16 +83,16 @@ export default function PoliciesPage() {
               transition={{ duration: 0.45, delay: idx * 0.06 }}
               className="glass-card grid grid-cols-1 gap-6 rounded-3xl p-6 sm:p-8 lg:grid-cols-12"
             >
-              <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-zinc-200 dark:border-zinc-800 pb-5 lg:pb-0 lg:pr-6 flex flex-col justify-between">
+              <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-line pb-5 lg:pb-0 lg:pr-6 flex flex-col justify-between">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-3xl font-bold text-zinc-400 dark:text-zinc-500">
+                  <span className="font-mono text-3xl font-bold text-muted">
                     {section.num}
                   </span>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#0a0a0a] text-zinc-950 dark:text-white">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-foreground">
                     <Icon className="h-4 w-4" />
                   </div>
                 </div>
-                <h2 className="mt-6 text-xl font-bold tracking-tight text-zinc-950 dark:text-white uppercase">
+                <h2 className="mt-6 text-xl font-bold tracking-tight text-foreground uppercase">
                   {section.title}
                 </h2>
               </div>
@@ -101,7 +101,7 @@ export default function PoliciesPage() {
                 {section.items.map((item) => (
                   <li
                     key={item}
-                    className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0a0a0a] p-4 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed"
+                    className="rounded-2xl border border-line bg-surface p-4 text-sm text-muted leading-relaxed"
                   >
                     {item}
                   </li>
@@ -112,18 +112,18 @@ export default function PoliciesPage() {
         })}
       </div>
 
-      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-[#141414] p-6 sm:p-8">
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-line bg-surface-muted p-6 sm:p-8">
         <div>
-          <h3 className="text-lg font-bold tracking-tight text-zinc-950 dark:text-white">
+          <h3 className="text-lg font-bold tracking-tight text-foreground">
             Have an active order?
           </h3>
-          <p className="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-1 text-xs sm:text-sm text-muted">
             Check live Bengaluru / Delhi NCR dispatch status anytime.
           </p>
         </div>
         <Link
           href="/track-order"
-          className="rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 px-6 py-3 text-xs sm:text-sm font-semibold hover:opacity-90 transition"
+          className="rounded-full bg-accent text-white px-6 py-3 text-xs sm:text-sm font-semibold hover:opacity-90 transition"
         >
           Track Order →
         </Link>

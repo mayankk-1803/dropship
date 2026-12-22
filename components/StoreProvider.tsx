@@ -189,7 +189,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         clearCart,
       }}
     >
-      <div className="relative min-h-screen flex flex-col bg-[#fafafa] dark:bg-[#0a0a0a] text-zinc-950 dark:text-zinc-100 transition-colors duration-300">
+      <div className="relative min-h-screen flex flex-col bg-background text-foreground transition-colors duration-300">
         <ScrollProgressHairline />
 
         <div
@@ -211,58 +211,58 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
           <div className="flex-1">{children}</div>
 
-          <footer className="border-t border-zinc-200 dark:border-zinc-800 bg-[#fafafa] dark:bg-[#0a0a0a] transition-colors pb-20 md:pb-0">
-            <div className="mx-auto flex max-w-7xl flex-col md:flex-row items-center justify-between gap-4 px-4 sm:px-6 py-8 text-xs text-zinc-500">
-              <div className="flex items-center gap-2 text-zinc-950 dark:text-zinc-200">
+          <footer className="border-t border-line bg-background transition-colors pb-20 md:pb-0">
+            <div className="mx-auto flex max-w-7xl flex-col md:flex-row items-center justify-between gap-4 px-4 sm:px-6 py-8 text-xs text-muted">
+              <div className="flex items-center gap-2 text-foreground">
                 <Zap className="h-4 w-4" />
                 <span className="font-semibold tracking-tight">KINETIX</span>
-                <span className="font-mono text-zinc-500">// INDIA</span>
+                <span className="font-mono text-muted">// INDIA</span>
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-zinc-600 dark:text-zinc-400">
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-muted">
                 <Link
                   href="/"
-                  className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+                  className="hover:text-accent transition-colors"
                 >
                   Drops
                 </Link>
                 <Link
                   href="/why-us"
-                  className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+                  className="hover:text-accent transition-colors"
                 >
                   Why Us
                 </Link>
                 <Link
                   href="/about"
-                  className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+                  className="hover:text-accent transition-colors"
                 >
                   About
                 </Link>
                 <Link
                   href="/company"
-                  className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+                  className="hover:text-accent transition-colors"
                 >
                   Company
                 </Link>
                 <Link
                   href="/track-order"
-                  className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+                  className="hover:text-accent transition-colors"
                 >
                   Track Order
                 </Link>
                 <Link
                   href="/policies"
-                  className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+                  className="hover:text-accent transition-colors"
                 >
                   Policies
                 </Link>
               </div>
               <p>
                 Free Pan-India Shipping over{" "}
-                <span className="font-mono text-zinc-950 dark:text-zinc-200">
+                <span className="font-mono text-foreground">
                   ₹1,999
                 </span>{" "}
                 • Code{" "}
-                <span className="font-mono text-zinc-950 dark:text-zinc-200">
+                <span className="font-mono text-foreground">
                   DROP20
                 </span>
               </p>

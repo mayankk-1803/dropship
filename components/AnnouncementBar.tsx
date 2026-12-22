@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Check, Copy, Flame } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { PROMO_CODE } from "@/data/products";
+import { VelocityMarquee } from "./VelocityMarquee";
 
 export function AnnouncementBar() {
   const [secondsLeft, setSecondsLeft] = useState(9859);
@@ -15,53 +16,37 @@ export function AnnouncementBar() {
     return () => clearInterval(interval);
   }, []);
 
-  const hours = String(Math.floor(secondsLeft / 3600)).padStart(2, "0");
-  const minutes = String(Math.floor((secondsLeft % 3600) / 60)).padStart(
-    2,
-    "0"
-  );
-  const seconds = String(secondsLeft % 60).padStart(2, "0");
+  const countdown = [
+    Math.floor(secondsLeft / 3600),
+    Math.floor((secondsLeft % 3600) / 60),
+    secondsLeft % 60,
+  ].map((value) => String(value).padStart(2, "0")).join(":");
 
-  const handleCopy = () => {
-    navigator.clipboard?.writeText(PROMO_CODE);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(PROMO_CODE);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
-    <div className="relative z-50 border-b border-zinc-200 dark:border-zinc-800 bg-[#fafafa] dark:bg-[#0a0a0a] transition-colors">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-4 py-2 text-xs sm:text-[13px]">
-        <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
-          <Flame className="h-3.5 w-3.5 text-zinc-950 dark:text-white" />
-          <span className="font-medium tracking-tight uppercase text-[11px]">
-            Drop 04 Ends In
-          </span>
-          <span className="font-mono font-semibold text-white bg-zinc-950 dark:text-zinc-950 dark:bg-zinc-100 tabular-nums tracking-wider px-2 py-0.5 rounded">
-            {hours}h : {minutes}m : {seconds}s
-          </span>
-        </div>
-
-        <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">
-          |
-        </span>
-
-        <div className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
-          <span>Pan-India Express • Use</span>
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 px-2.5 py-0.5 font-mono text-xs font-semibold text-zinc-950 dark:text-zinc-100 transition hover:border-zinc-400 dark:hover:border-zinc-500 cursor-pointer"
-            title="Copy promo code"
-          >
-            {PROMO_CODE}
-            {copied ? (
-              <Check className="h-3 w-3" />
-            ) : (
-              <Copy className="h-3 w-3 opacity-60" />
-            )}
-          </button>
-          <span>for 20% off</span>
-        </div>
+    <div className="relative z-50 flex h-9 w-full items-center overflow-hidden bg-accent text-white">
+      <VelocityMarquee countdown={countdown} />
+      <div className="relative flex h-full shrink-0 items-center gap-2 border-l border-white/25 bg-accent px-3 sm:px-5">
+        <span className="hidden text-[11px] font-semibold sm:inline">20% off</span>
+        <button
+          type="button"
+          onClick={handleCopy}
+          title="Copy promo code"
+          aria-label={copied ? "Promo code copied" : `Copy promo code ${PROMO_CODE}`}
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/40 px-2.5 py-0.5 font-mono text-[11px] font-bold transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
+        >
+          {PROMO_CODE}
+          {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+        </button>
       </div>
     </div>
   );

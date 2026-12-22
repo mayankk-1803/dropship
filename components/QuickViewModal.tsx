@@ -125,19 +125,19 @@ export function QuickViewModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ type: "spring", stiffness: 320, damping: 26 }}
-            className="relative z-10 grid w-full max-w-3xl max-h-[92vh] overflow-y-auto grid-cols-1 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-[#fafafa] dark:bg-[#141414] shadow-2xl md:grid-cols-12"
+            className="relative z-10 grid w-full max-w-3xl max-h-[92vh] overflow-y-auto grid-cols-1 rounded-3xl border border-line bg-surface shadow-2xl md:grid-cols-12"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-zinc-300 dark:border-zinc-700 bg-white/90 dark:bg-[#0a0a0a]/80 text-zinc-800 dark:text-zinc-300 transition hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-zinc-950 cursor-pointer"
+              className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface/90 text-foreground transition hover:bg-accent hover:text-white cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
 
             {/* Left: Image */}
-            <div className="relative aspect-[4/3] md:aspect-auto md:col-span-5 bg-zinc-200 dark:bg-zinc-900">
+            <div className="relative aspect-[4/3] md:aspect-auto md:col-span-5 bg-surface-muted">
               <img
                 src={product.image}
                 alt={product.name}
@@ -158,32 +158,32 @@ export function QuickViewModal({
             {/* Right: Details */}
             <div className="flex flex-col justify-between p-6 sm:p-7 md:col-span-7">
               <div>
-                <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white pr-8">
+                <h2 className="text-2xl font-bold tracking-tight text-foreground pr-8">
                   {product.name}
                 </h2>
                 <div className="mt-2 flex items-baseline gap-3">
-                  <span className="text-2xl font-bold text-zinc-950 dark:text-white tabular-nums">
+                  <span className="text-2xl font-bold text-foreground tabular-nums">
                     {formatINR(product.price)}
                   </span>
-                  <span className="text-sm text-zinc-400 dark:text-zinc-500 line-through tabular-nums">
+                  <span className="text-sm text-muted line-through tabular-nums">
                     {formatINR(product.originalPrice)}
                   </span>
-                  <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                  <span className="font-mono text-xs text-muted">
                     • Only {product.stockLeft} left
                   </span>
                 </div>
 
-                <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                <p className="mt-3 text-sm text-muted leading-relaxed">
                   {product.description}
                 </p>
 
                 {/* Variant Swatches */}
                 <div className="mt-5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-zinc-700 dark:text-zinc-300">
+                    <span className="font-medium text-muted">
                       Finish
                     </span>
-                    <span className="font-mono text-zinc-500 dark:text-zinc-400">
+                    <span className="font-mono text-muted">
                       {selectedVariant?.name}
                     </span>
                   </div>
@@ -198,8 +198,8 @@ export function QuickViewModal({
                           title={variant.name}
                           className={`relative h-8 w-8 rounded-full border transition cursor-pointer ${
                             active
-                              ? "border-zinc-950 dark:border-white ring-2 ring-zinc-950/25 dark:ring-white/30 scale-110"
-                              : "border-zinc-300 dark:border-zinc-700 hover:scale-105"
+                              ? "border-accent ring-2 ring-accent/30 scale-110"
+                              : "border-line hover:scale-105"
                           }`}
                           style={{ backgroundColor: variant.hex }}
                         />
@@ -209,13 +209,13 @@ export function QuickViewModal({
                 </div>
 
                 {/* Key Feature Highlights */}
-                <ul className="mt-5 space-y-2 border-t border-zinc-200 dark:border-zinc-800 pt-4">
+                <ul className="mt-5 space-y-2 border-t border-line pt-4">
                   {product.highlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2 text-xs text-zinc-700 dark:text-zinc-300"
+                      className="flex items-start gap-2 text-xs text-muted"
                     >
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-950 dark:text-white" />
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-foreground" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -223,17 +223,17 @@ export function QuickViewModal({
               </div>
 
               {/* Quantity Stepper + Add to Bag */}
-              <div className="mt-6 flex flex-wrap items-center gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-800">
-                <div className="flex items-center rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#0a0a0a] p-1">
+              <div className="mt-6 flex flex-wrap items-center gap-3 pt-4 border-t border-line">
+                <div className="flex items-center rounded-full border border-line bg-surface p-1">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                    className="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-surface-muted cursor-pointer"
                     aria-label="Decrease quantity"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
-                  <span className="w-8 text-center font-mono text-sm font-semibold text-zinc-950 dark:text-white tabular-nums">
+                  <span className="w-8 text-center font-mono text-sm font-semibold text-foreground tabular-nums">
                     {quantity}
                   </span>
                   <button
@@ -241,7 +241,7 @@ export function QuickViewModal({
                     onClick={() =>
                       setQuantity((q) => Math.min(product.stockLeft, q + 1))
                     }
-                    className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                    className="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-surface-muted cursor-pointer"
                     aria-label="Increase quantity"
                   >
                     <Plus className="h-3.5 w-3.5" />
@@ -265,13 +265,13 @@ export function QuickViewModal({
               </div>
 
               {/* Pre-Cart 6-Digit Indian PIN Code Serviceability & ETA Checker */}
-              <div className="mt-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-[#0a0a0a] p-3">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+              <div className="mt-4 rounded-2xl border border-line bg-surface-muted p-3">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-muted mb-2">
                   Check Delivery &amp; COD
                 </p>
                 <form onSubmit={handleCheckPin} className="flex gap-2">
                   <div className="relative flex-1">
-                    <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
+                    <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted" />
                     <input
                       type="text"
                       inputMode="numeric"
@@ -282,12 +282,12 @@ export function QuickViewModal({
                         setPinStatus(null);
                       }}
                       placeholder="Enter 6-digit PIN (e.g. 560038)"
-                      className="w-full rounded-xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#141414] py-1.5 pl-8 pr-3 font-mono text-xs text-zinc-950 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none"
+                      className="w-full rounded-xl border border-line bg-surface py-1.5 pl-8 pr-3 font-mono text-xs text-foreground placeholder:text-muted focus:border-accent focus:outline-none"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="rounded-xl bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 px-3.5 py-1.5 text-xs font-semibold transition hover:opacity-90 cursor-pointer"
+                    className="rounded-xl bg-accent text-white px-3.5 py-1.5 text-xs font-semibold transition hover:opacity-90 cursor-pointer"
                   >
                     Check
                   </button>
@@ -297,8 +297,8 @@ export function QuickViewModal({
                   <p
                     className={`mt-2 text-[11px] font-medium ${
                       pinStatus.type === "error"
-                        ? "text-zinc-600 dark:text-zinc-400 font-mono"
-                        : "text-zinc-950 dark:text-zinc-100"
+                        ? "text-muted font-mono"
+                        : "text-foreground"
                     }`}
                   >
                     {pinStatus.message}
@@ -306,13 +306,13 @@ export function QuickViewModal({
                 )}
               </div>
 
-              <div className="mt-3 flex items-center justify-between text-[11px] text-zinc-500">
+              <div className="mt-3 flex items-center justify-between text-[11px] text-muted">
                 <span className="flex items-center gap-1">
-                  <Truck className="h-3.5 w-3.5 text-zinc-700 dark:text-zinc-300" />
+                  <Truck className="h-3.5 w-3.5 text-muted" />
                   Free Pan-India shipping over ₹1,999
                 </span>
                 <span className="flex items-center gap-1">
-                  <ShieldCheck className="h-3.5 w-3.5 text-zinc-700 dark:text-zinc-300" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-muted" />
                   7-day easy replacement
                 </span>
               </div>

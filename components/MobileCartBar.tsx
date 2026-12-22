@@ -31,9 +31,9 @@ export function MobileCartBar({
           transition={{ type: "spring", stiffness: 320, damping: 28 }}
           className="fixed bottom-3 left-3 right-3 z-40 md:hidden"
         >
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-zinc-950 text-white dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-950 px-4 py-3 shadow-[0_12px_36px_rgba(0,0,0,0.35)]">
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface text-foreground px-4 py-3 shadow-[0_12px_36px_rgba(0,0,0,0.35)]">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 dark:bg-zinc-950/10">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface-muted">
                 <ShoppingBag className="h-4 w-4" />
               </div>
               <div className="min-w-0">
@@ -57,7 +57,7 @@ export function MobileCartBar({
             <button
               type="button"
               onClick={onOpenCart}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white text-zinc-950 dark:bg-zinc-950 dark:text-white px-4 py-2 text-xs font-semibold transition active:scale-95 cursor-pointer"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent text-white px-4 py-2 text-xs font-semibold transition active:scale-95 cursor-pointer"
             >
               View Bag
               <ArrowRight className="h-3.5 w-3.5" />

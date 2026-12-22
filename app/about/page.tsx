@@ -34,15 +34,15 @@ export default function AboutPage() {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="border-b border-zinc-200 dark:border-zinc-800 pb-10"
+        className="border-b border-line pb-10"
       >
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
           // BRAND MANIFESTO
         </p>
-        <h1 className="mt-3 text-4xl sm:text-6xl font-bold tracking-tighter text-zinc-950 dark:text-white uppercase">
+        <h1 className="mt-3 text-4xl sm:text-6xl font-bold tracking-tighter text-foreground uppercase">
           About Us.
         </h1>
-        <p className="mt-4 max-w-2xl text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        <p className="mt-4 max-w-2xl text-sm sm:text-base text-muted leading-relaxed">
           Minimalist workspace hardware and everyday carry, curated specifically
           for India&apos;s builders, designers, and late-night thinkers.
         </p>
@@ -61,24 +61,24 @@ export default function AboutPage() {
               className="glass-card flex flex-col justify-between rounded-3xl p-6 sm:p-8"
             >
               <div>
-                <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-5">
-                  <span className="font-mono text-3xl font-bold text-zinc-400 dark:text-zinc-500">
+                <div className="flex items-center justify-between border-b border-line pb-5">
+                  <span className="font-mono text-3xl font-bold text-muted">
                     {pillar.num}
                   </span>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#0a0a0a] text-zinc-950 dark:text-white">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-foreground">
                     <Icon className="h-4 w-4" />
                   </div>
                 </div>
 
-                <h2 className="mt-6 text-xl font-bold tracking-tight text-zinc-950 dark:text-white uppercase">
+                <h2 className="mt-6 text-xl font-bold tracking-tight text-foreground uppercase">
                   {pillar.title}
                 </h2>
-                <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                <p className="mt-3 text-sm text-muted leading-relaxed">
                   {pillar.body}
                 </p>
               </div>
 
-              <div className="mt-8 border-t border-zinc-200 dark:border-zinc-800 pt-4 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+              <div className="mt-8 border-t border-line pt-4 font-mono text-[11px] uppercase tracking-wider text-muted">
                 KINETIX INDIA // DROP 04
               </div>
             </motion.article>
@@ -86,12 +86,12 @@ export default function AboutPage() {
         })}
       </div>
 
-      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-[#141414] p-6 sm:p-8">
+      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-line bg-surface-muted p-6 sm:p-8">
         <div>
-          <h3 className="text-xl font-bold tracking-tight text-zinc-950 dark:text-white">
+          <h3 className="text-xl font-bold tracking-tight text-foreground">
             Ready to refine your desk?
           </h3>
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-1 text-sm text-muted">
             Free Pan-India Express Shipping on orders above ₹1,999.
           </p>
         </div>

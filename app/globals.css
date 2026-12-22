@@ -3,18 +3,36 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #fafafa;
-  --foreground: #09090b;
+  --background: #F8FAFC;
+  --foreground: #0B1437;
+  --surface: #FFFFFF;
+  --surface-muted: #EDF1F7;
+  --border: #DCE3EF;
+  --muted: #52617E;
+  --accent: #E60073;
+  --accent-hover: #C90065;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #f4f4f5;
+  --background: #070D1F;
+  --foreground: #FFFFFF;
+  --surface: #101935;
+  --surface-muted: #172344;
+  --border: #1F2B4D;
+  --muted: #A8B3CF;
+  --accent: #FF1F8E;
+  --accent-hover: #E60073;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-line: var(--border);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -32,15 +50,10 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
 }
 
-/* Monochrome editorial card surface */
+/* Shared card surface */
 .glass-card {
-  background: #f4f4f5;
-  border: 1px solid #e4e4e7;
-}
-
-.dark .glass-card {
-  background: #141414;
-  border: 1px solid #27272a;
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 
 /* Monochrome editorial shimmer */
@@ -124,4 +137,61 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #71717a;
+}
+/* The dark homepage showcase retains its own palette in either theme. */
+.hero-stage {
+  background-color: #070D1F;
+  background-image:
+    radial-gradient(ellipse at 50% 100%, #FF1F8E24, transparent 56%),
+    linear-gradient(#A8B3CF0B 1px, transparent 1px),
+    linear-gradient(90deg, #A8B3CF0B 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+  background-position: center;
+}
+
+.hero-collage {
+  padding: 0 4% 2.5%;
+}
+
+.hero-product-side {
+  width: 31%;
+}
+
+.hero-product-main {
+  width: 43%;
+  margin-inline: -4%;
+}
+
+.hero-product:first-child {
+  margin-bottom: 1%;
+}
+
+.hero-product:last-child {
+  margin-bottom: 1%;
+}
+
+.toast-accent {
+  border-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation-play-state: paused;
+  }
+}
+
+/* Standards bento and buyer reviews */
+.standards-card {
+  border-color: color-mix(in srgb, var(--accent) 17%, var(--border));
+  background-image: radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 54%);
+}
+
+.review-card::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0 12% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 50%, transparent), transparent);
 }

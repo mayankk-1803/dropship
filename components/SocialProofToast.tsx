@@ -44,29 +44,29 @@ export function SocialProofToast() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.94 }}
             transition={{ type: "spring", stiffness: 300, damping: 24 }}
-            className="pointer-events-auto glass-card flex items-center gap-3 rounded-2xl p-3 pr-8 shadow-xl dark:shadow-[0_16px_48px_rgba(0,0,0,0.85)]"
+            className="pointer-events-auto glass-card toast-accent flex items-center gap-3 rounded-2xl p-3 pr-8 shadow-xl dark:shadow-[0_16px_48px_rgba(0,0,0,0.85)]"
           >
             <img
               src={event.image}
               alt={event.productName}
-              className="h-11 w-11 shrink-0 rounded-xl object-cover bg-zinc-200 dark:bg-zinc-900"
+              className="h-11 w-11 shrink-0 rounded-xl object-cover bg-surface-muted"
             />
             <div className="min-w-0">
-              <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-snug">
-                <span className="font-semibold text-zinc-950 dark:text-white">
+              <p className="text-xs text-muted leading-snug">
+                <span className="font-semibold text-foreground">
                   {event.buyer}
                 </span>{" "}
                 in{" "}
-                <span className="text-zinc-950 dark:text-white font-medium">
+                <span className="text-foreground font-medium">
                   {event.city}
                 </span>{" "}
                 just ordered{" "}
-                <span className="font-semibold text-zinc-950 dark:text-white">
+                <span className="font-semibold text-foreground">
                   {event.productName}
                 </span>
               </p>
-              <div className="mt-1 flex items-center gap-1.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
-                <CheckCircle2 className="h-3 w-3 text-zinc-950 dark:text-white" />
+              <div className="mt-1 flex items-center gap-1.5 font-mono text-[10px] text-muted">
+                <CheckCircle2 className="h-3 w-3 text-accent" />
                 <span>Verified India Order • {event.timeAgo}</span>
               </div>
             </div>
@@ -74,7 +74,7 @@ export function SocialProofToast() {
               type="button"
               onClick={() => setDismissed(true)}
               aria-label="Close notification"
-              className="absolute top-2.5 right-2.5 text-zinc-400 hover:text-zinc-950 dark:text-zinc-500 dark:hover:text-white cursor-pointer"
+              className="absolute top-2.5 right-2.5 text-muted hover:text-accent cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>
